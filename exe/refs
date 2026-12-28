@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+# ~/bin にシンボリックリンクを張っても動くように、実体の場所から lib を探す
+require File.expand_path('../lib/refs/cli', File.dirname(File.realpath(__FILE__)))
+exit Refs::CLI.run(ARGV)

@@ -1,0 +1,4 @@
+*.gem
+# 文献のライブラリ（PDF を含む）はここに置かない。REFS_HOME に置く
+papers/
+refs.bib
