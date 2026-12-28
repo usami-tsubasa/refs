@@ -78,6 +78,13 @@ module Refs
     "@#{entry[:type]}{#{entry[:key]},\n#{lines.join(",\n")}\n}\n"
   end
 
+  # doi.org の BibTeX を pLaTeX で通る形に直す。
+  # en ダッシュ → --、HTML の &amp; &lt; &gt; → 元の文字、むき出しの & → \&
+  def tex_safe(value)
+    value.gsub('–', '--').gsub('&lt;', '<').gsub('&gt;', '>').gsub('&amp;', '&')
+         .gsub(/(?<!\\)&/) { '\\&' }
+  end
+
   # ---- 文献の登録 ----------------------------------------------------------
 
   # doi.org に BibTeX を問い合わせる
@@ -126,7 +133,7 @@ module Refs
     end
     raw = fetch_bib(doi) or raise Error, "doi.org から情報を取れませんでした: #{doi}（DOIが正しいか、ネットにつながっているか確認）"
     entry = parse_bib(raw) or raise Error, 'BibTeX を読めませんでした'
-    entry[:fields].each_value { |v| v.gsub!('–', '--') } # pLaTeX で通らない en ダッシュを -- に
+    entry[:fields].transform_values! { |v| tex_safe(v) }
     entry[:fields]['doi'] = doi
     entry[:key] = make_key(entry[:fields])
     dir = File.join(papers, entry[:key])

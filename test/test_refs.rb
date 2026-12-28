@@ -69,6 +69,16 @@ class TestRefs < Minitest::Test
     assert_includes File.read(Refs.bib_path), '@article{Hohenberg1964Inhomogeneous,'
   end
 
+  # doi.org は雑誌名を "Quality &amp; Quantity" のように HTML の書き方で返すことがある。
+  # そのままだと pLaTeX が & で止まるので、\& に直して保存する
+  def test_tex_safe_fixes_html_entities_and_ampersand
+    assert_equal 'Quality \& Quantity', Refs.tex_safe('Quality &amp; Quantity')
+    assert_equal 'A \& B', Refs.tex_safe('A & B')
+    assert_equal 'A \& B', Refs.tex_safe('A \& B') # すでに \& ならそのまま
+    assert_equal 'x < y > z', Refs.tex_safe('x &lt; y &gt; z')
+    assert_equal 'B864--B871', Refs.tex_safe('B864–B871')
+  end
+
   def test_add_twice_is_detected_even_as_url
     first = add_quietly
     out, = capture_io { assert_equal first, Refs.add('https://doi.org/10.1103/physrev.136.b864') }
