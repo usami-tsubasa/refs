@@ -260,6 +260,11 @@ module Refs
     pdf = Dir.glob(File.join(dir, '*.pdf')).first
     target = File.realpath(pdf || File.join(dir, 'note.md'))
     puts 'PDF がないので note.md を開きます'.yellow unless pdf
+    open_path(target)
+  end
+
+  # ファイルを既定のアプリで開く。WSL なら Windows 側のアプリで開く
+  def open_path(target)
     win, _e, st = (Open3.capture3('wslpath', '-m', target) rescue [nil, nil, nil])
     if st&.success?
       system('explorer.exe', "file:#{win.strip}")
@@ -268,3 +273,5 @@ module Refs
     end
   end
 end
+
+require_relative 'refs/graph'

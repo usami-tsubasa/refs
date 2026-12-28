@@ -12,6 +12,8 @@ module Refs
         refs list               登録した文献の一覧（年の順）
         refs open <キー>        PDF を開く（PDF がなければメモを開く）
         refs export [フォルダ]  論文フォルダの .tex で \\cite した文献だけを refs.bib に書き出す
+        refs graph              文献どうしの関係（引用・共通タグ）を graph.html にしてブラウザで開く
+                                  --no-fetch ネットを使わない / --refresh 引用関係を取り直す / --no-open 開かない
         refs bib                ライブラリ全体の refs.bib を作り直す
         refs where              ライブラリの場所を表示する
 
@@ -32,6 +34,9 @@ module Refs
       when 'list', 'ls'  then Refs.list
       when 'open'        then Refs.open_pdf(args.first)
       when 'export'      then Refs.export(args.first || Dir.pwd)
+      when 'graph'
+        path = Refs.write_graph(fetch: !args.include?('--no-fetch'), refresh: args.include?('--refresh'))
+        Refs.open_path(path) unless args.include?('--no-open')
       when 'bib'         then puts "#{Refs.bib_path} を作りました（#{Refs.build_bib} 件）"
       when 'where'       then puts Refs.home
       when nil, 'help', '-h', '--help' then puts format(HELP, Refs.home)

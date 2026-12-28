@@ -27,6 +27,7 @@ $ cd 論文のフォルダ && refs export          # \cite した文献だけを
 | `refs list` | 一覧（年の順） |
 | `refs open <キー>` | PDF を開く（PDF がなければ `note.md`） |
 | `refs export [フォルダ]` | フォルダの中の `.tex`（サブフォルダも）の `\cite{}` `\citep[…]{}` `\nocite{}` などを読み、その文献だけを `refs.bib` に書き出す。`\nocite{*}` なら全部。ライブラリにないキーは知らせる |
+| `refs graph` | 文献どうしの関係を `graph.html` にしてブラウザで開く。矢印＝引用している（Crossref の参考文献リストから。結果は `papers/<キー>/cites.txt` に保存）、点線＝`note.md` の「- タグ:」に同じ言葉がある。ホイールで拡大、クリックで関係を強調、ダブルクリックで論文（PDF か doi.org）を開く。`--no-fetch` でネットを使わない、`--refresh` で引用関係を取り直す |
 | `refs bib` | ライブラリ全体の `refs.bib` を作り直す |
 | `refs where` | ライブラリの場所を表示する |
 
